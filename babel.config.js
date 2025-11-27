@@ -32,5 +32,10 @@ module.exports = (api) => {
 
       require.resolve('expo-router/babel'),
     ],
+    env: {
+      production: {
+        plugins: ['react-native-paper/babel'],
+      },
+    },
   };
 };
