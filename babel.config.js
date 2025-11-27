@@ -4,6 +4,22 @@ module.exports = (api) => {
     presets: ['babel-preset-expo'],
     plugins: [
       'nativewind/babel',
+
+      // Tamagui Babel Plugin 配置
+      [
+        '@tamagui/babel-plugin',
+        {
+          components: ['tamagui'],
+          config: './tamagui.config.ts',
+          logTimings: true,
+          disableExtraction: process.env.NODE_ENV === 'development',
+        },
+      ],
+
+      // React Native Reanimated 插件（如果使用动画）
+      // 'react-native-reanimated/plugin',
+
+      // Module Resolver 配置
       [
         'module-resolver',
         {
@@ -13,6 +29,7 @@ module.exports = (api) => {
           },
         },
       ],
+
       require.resolve('expo-router/babel'),
     ],
   };
