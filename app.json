@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "react-native-boilerplate",
+    "name": "二十四节气助手",
     "slug": "react-native-boilerplate",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,7 +12,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "userInterfaceStyle": "automatic",
       "supportsTablet": true,
@@ -20,12 +22,19 @@
     },
     "android": {
       "userInterfaceStyle": "automatic",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#888888"
-      },
       "package": "com.anonymous.reactnativeboilerplate"
     },
-    "plugins": ["@config-plugins/detox", "expo-router"]
+    "plugins": [
+      "@config-plugins/detox",
+      "expo-router"
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "d59a5500-8187-4303-9f4d-33c70ab12b92"
+      }
+    }
   }
 }

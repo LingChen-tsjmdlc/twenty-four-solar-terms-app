@@ -77,8 +77,7 @@ const AnimatedTabIcon = ({
       style={{
         transform: [{ scale: scaleAnim }],
         opacity: opacityAnim,
-        // 增加图标容器的内边距
-        paddingVertical: 4, // 上下间距
+        paddingVertical: 4,
       }}
     >
       {getIconComponent()}
@@ -87,7 +86,17 @@ const AnimatedTabIcon = ({
 };
 
 // 带按压动画的 Tab 按钮包装器
-const AnimatedTabButton = ({ children, onPress }: any) => {
+const AnimatedTabButton = (props: any) => {
+  const {
+    children,
+    onPress,
+    onLongPress,
+    onPressIn,
+    onPressOut,
+    style,
+    ...otherProps
+  } = props;
+
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const handlePressIn = () => {
@@ -97,6 +106,10 @@ const AnimatedTabButton = ({ children, onPress }: any) => {
       friction: 3,
       useNativeDriver: true,
     }).start();
+
+    if (onPressIn) {
+      onPressIn();
+    }
   };
 
   const handlePressOut = () => {
@@ -106,14 +119,20 @@ const AnimatedTabButton = ({ children, onPress }: any) => {
       friction: 3,
       useNativeDriver: true,
     }).start();
+
+    if (onPressOut) {
+      onPressOut();
+    }
   };
 
   return (
     <Pressable
       onPress={onPress}
+      onLongPress={onLongPress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={{ flex: 1 }}
+      style={[{ flex: 1 }, style]}
+      {...otherProps}
     >
       <Animated.View
         style={{
@@ -121,7 +140,6 @@ const AnimatedTabButton = ({ children, onPress }: any) => {
           justifyContent: 'center',
           alignItems: 'center',
           transform: [{ scale: scaleAnim }],
-          // 增加按钮容器的内边距
           paddingVertical: 8,
         }}
       >
@@ -145,34 +163,24 @@ export default function TabLayout() {
             backgroundColor: theme.background?.val,
             borderTopWidth: 1,
             borderTopColor: theme.outlineVariant?.val,
-            // 增加整体高度，提供更多空间
-            height: 70, // 从 60 增加到 70
-            // 调整内边距，提供更多空间
-            paddingBottom: 16, // 从 12 增加到 16
-            paddingTop: 10, // 从 6 增加到 10
-            // 增加安全区域
+            height: 70,
+            paddingBottom: 16,
+            paddingTop: 10,
             paddingHorizontal: 4,
           },
           tabBarLabelStyle: {
             fontSize: 12,
             fontWeight: '600',
-            // 增加文字与图标的间距
-            marginBottom: 4, // 添加底部间距
+            marginBottom: 4,
           },
           tabBarIconStyle: {
-            // 调整图标位置
             marginBottom: 1,
-            // 增加图标容器大小
             minHeight: 32,
           },
-          // 使用自定义的 Tab 按钮包装器
-          tabBarButton: (props) => (
-            <AnimatedTabButton onPress={props.onPress}>
-              {props.children}
-            </AnimatedTabButton>
-          ),
+          tabBarButton: (props) => <AnimatedTabButton {...props} />,
         }}
       >
+        {/* 关键修复：使用正确的路由配置 */}
         <Tabs.Screen
           name="home"
           options={{

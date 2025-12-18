@@ -5,7 +5,6 @@ module.exports = (api) => {
     plugins: [
       'nativewind/babel',
 
-      // Tamagui Babel Plugin 配置
       [
         '@tamagui/babel-plugin',
         {
@@ -16,15 +15,13 @@ module.exports = (api) => {
         },
       ],
 
-      // React Native Reanimated 插件（如果使用动画）
-      // 'react-native-reanimated/plugin',
+      // ✅ 确保添加这一行，并且放在 plugins 数组的最后！
+      'react-native-reanimated/plugin',
 
-      // Module Resolver 配置
       [
         'module-resolver',
         {
           alias: {
-            // This needs to be mirrored in tsconfig.json
             '@': './src',
           },
         },
@@ -34,6 +31,8 @@ module.exports = (api) => {
     ],
     env: {
       production: {
+        // 生产环境下你也可以保留其它插件，但 reanimated plugin 已经不需要重复加了
+        // 因为它已经在主 plugins 数组中，并且 expo 默认处理好了
         plugins: ['react-native-paper/babel'],
       },
     },

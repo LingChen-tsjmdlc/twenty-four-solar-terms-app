@@ -12,7 +12,7 @@ export function Welcome() {
   const handleEnterApp = () => {
     if (!isAutoJumping) {
       setIsAutoJumping(true);
-      router.replace('/(tabs)/home');
+      router.replace('/introduce');
     }
   };
 
